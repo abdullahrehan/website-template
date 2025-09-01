@@ -1,0 +1,221 @@
+/*
+  This is your main configuration file for Tailwind CSS v4.
+  It follows a three-layer approach:
+  1. DEFINE: Create CSS custom properties (variables) for your theme.
+  2. CONNECT: Use the `@theme` rule to make Tailwind aware of your variables.
+  3. APPLY: Use CSS properties with `theme()` for global base styles.
+*/
+
+@import "tailwindcss";
+
+/*
+  LAYER 1: DEFINE YOUR THEME VARIABLES
+  We define all design tokens (colors, radii, etc.) here.
+  Using hex codes directly as requested.
+  This should be the very first @layer rule.
+*/
+@layer base {
+  :root {
+    /* Base Layout & Text */
+    --background: #e5e5e5; /* slate-100 */
+    --foreground: #151e2c; /* slate-800 */
+
+    /* Primary Buttons & Links (Blue) */
+    --primary: #6d54b5; /* blue-500 */
+    --primary-hover: #5f4a9f; /* blue-600 */
+    --primary-foreground: #FFFFFF; /* white */
+
+    /* Secondary Buttons (Gray) */
+    --secondary: #64748B; /* slate-500 */
+    --secondary-hover: #475569; /* slate-600 */
+    --secondary-foreground: #FFFFFF; /* white */
+
+    /* Destructive Actions (Red) */
+    --destructive: #EF4444; /* red-500 */
+    --destructive-hover: #DC2626; /* red-600 */
+    --destructive-foreground: #FFFFFF; /* white */
+    
+    /* Muted elements (for disabled states, subtle text) */
+    --muted: #68569b; /* slate-200 */
+    --muted-foreground: #94A3B8; /* slate-400 */
+
+    /* Components like Card, Popover */
+    --card: #f3f3f3; /* white */
+    --card-foreground: #e2edff; /* slate-800 */
+
+    --input-auth: #f0f0f0;
+
+    /* Borders and Input Fields */
+    --border: #CBD5E1; /* slate-300 */
+    --ring: #6d54b5; /* blue-500 for focus rings */
+
+    /* Border Radius */
+    --radius: 0.5rem; /* 8px */
+  }
+
+  /*
+    Dark Mode Theme
+    When the .dark class is applied to the <html> tag, these variables override the :root ones.
+  */
+  .dark {
+    --background: #0F172A; /* slate-900 */
+    --foreground: #E2E8F0; /* slate-200 */
+
+    /* Primary in dark mode can often be the same or slightly brighter */
+    --primary: #3B82F6; /* blue-500 */
+    --primary-hover: #60A5FA; /* blue-400 */
+    --primary-foreground: #FFFFFF; /* white */
+
+    --secondary: #334155; /* slate-700 */
+    --secondary-hover: #475569; /* slate-600 */
+    --secondary-foreground: #E2E8F0; /* slate-200 */
+
+    --destructive: #DC2626; /* red-600 */
+    --destructive-hover: #F87171; /* red-400 */
+    --destructive-foreground: #FFFFFF; /* white */
+
+    --muted: #1E293B; /* slate-800 */
+    --muted-foreground: #64748B; /* slate-500 */
+
+    --card: #1E293B; /* slate-800 */
+    --card-foreground: #E2E8F0; /* slate-200 */
+
+    --border: #334155; /* slate-700 */
+    --ring: #60A5FA; /* blue-400 */
+  }
+}
+
+/*
+  LAYER 2: CONNECT YOUR VARIABLES TO TAILWIND'S THEME
+  This section makes Tailwind aware of our custom variables,
+  generating utility classes like `bg-primary`, `text-foreground`, etc.
+*/
+@theme {
+  --font-family-sans: var(--font-macondo), sans-serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+
+  --color-secondary: var(--secondary);
+  --color-secondary-hover: var(--secondary-hover);
+  --color-secondary-foreground: var(--secondary-foreground);
+
+  --color-destructive: var(--destructive);
+  --color-destructive-hover: var(--destructive-hover);
+  --color-destructive-foreground: var(--destructive-foreground);
+  
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+
+  --color-input-auth: var(--input-auth);
+
+  --border-radius-lg: var(--radius);
+  --border-radius-md: calc(var(--radius) - 2px);
+  --border-radius-sm: calc(var(--radius) - 4px);
+}
+
+/*
+  LAYER 3: APPLY BASE STYLES
+  Apply your theme variables to base HTML elements.
+  This MUST be in a separate @layer block that comes AFTER the @theme block.
+*/
+@layer base {
+   body {
+    background-color: theme('colors.background');
+    color: theme('colors.foreground');
+    font-feature-settings: "rlig" 1, "calt" 1; /* ligatures */
+    font-size: 1rem; /* Base = 16px */
+    line-height: 1.5;
+  }
+
+  /* Headings — consistent scale */
+  h1 {
+    font-family: var(--font-eb-garamond), sans-serif;
+    font-size: 2.25rem; /* ~36px */
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  h2 {
+    font-family: var(--font-eb-garamond), sans-serif;
+    font-size: 1.875rem; /* ~30px */
+    font-weight: 600;
+    line-height: 1.25;
+  }
+  h3 {
+    font-family: var(--font-eb-garamond), sans-serif;
+    font-size: 1.5rem; /* ~24px */
+    font-weight: 600;
+    line-height: 1.3;
+  }
+  h4 {
+    font-family: var(--font-eb-garamond), sans-serif;
+    font-size: 1.25rem; /* ~20px */
+    font-weight: 500;
+    line-height: 1.4;
+  }
+
+  /* Paragraphs */
+  p {
+    font-family: var(--font-geist-sans), sans-serif;
+    font-size: 1rem; /* 16px */
+    line-height: 1.6;
+  }
+  small {
+    font-size: 0.875rem; /* 14px */
+    color: theme('colors.muted-foreground');
+  }
+
+  /* Buttons */
+  button {
+    font-family: var(--font-geist-sans), sans-serif;
+    font-size: 0.95rem; /* 15px */
+    font-weight: 500;
+    letter-spacing: 0.01em;
+  }
+
+  /* Inputs & Textareas */
+  input,
+  textarea,
+  select {
+    font-family: var(--font-geist-sans), sans-serif;
+    font-size: 0.95rem; /* 15px */
+    line-height: 1.4;
+    padding: 0.5rem 0.75rem;
+    border-radius: var(--radius);
+  }
+
+  /* Input placeholders */
+  input::placeholder,
+  textarea::placeholder {
+    color: theme('colors.muted-foreground');
+    font-size: 0.9rem; /* 14px */
+  }
+
+  /* Labels */
+  label {
+    font-size: 0.9rem; /* 14px */
+    font-weight: 500;
+    color: theme('colors.foreground');
+  }
+ 
+  a {
+    font-size: 1rem;
+    font-weight: 500;
+    /* color: theme('colors.primary'); */
+    text-decoration: none;
+  }
+  a:hover {
+    color: theme('colors.primary-hover');
+    text-decoration: underline;
+  }
+}
